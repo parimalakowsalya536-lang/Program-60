@@ -1,0 +1,30 @@
+from collections import deque
+
+class Solution:
+    def LeftView(self, root):
+        # 1. Handle empty tree
+        if not root:
+            return []
+        
+        result = []
+        # 2. Initialize queue for Level Order Traversal
+        queue = deque([root])
+        
+        while queue:
+            # 3. Get number of nodes at the current level
+            level_size = len(queue)
+            
+            for i in range(level_size):
+                curr_node = queue.popleft()
+                
+                # 4. If it's the first node of the current level, add to result
+                if i == 0:
+                    result.append(curr_node.data)
+                
+                # 5. Push left and right children to queue
+                if curr_node.left:
+                    queue.append(curr_node.left)
+                if curr_node.right:
+                    queue.append(curr_node.right)
+                    
+        return result
